@@ -1,0 +1,11 @@
+import HeroSection from "./components/about/HeroSection";
+
+function About() {
+  return (
+    <>
+      <HeroSection />
+    </>
+  );
+}
+
+export default About;

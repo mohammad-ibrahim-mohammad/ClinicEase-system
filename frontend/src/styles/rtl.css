@@ -1,0 +1,119 @@
+/* ============================================================
+   RTL (Right-to-Left) Support
+   Activated when <html dir="rtl"> is set by LanguageContext
+   ============================================================ */
+
+/* ── Font ── */
+html[dir="rtl"] body {
+  font-family: "Cairo", "Poppins", sans-serif;
+}
+
+/* ── Layout: sidebar moves to the right, main to the left ── */
+/* CSS grid inherits direction:rtl from <html dir="rtl">,
+   which reverses column placement automatically.
+   We only need to fix physical border/shadow properties. */
+
+html[dir="rtl"] aside {
+  border-right: none;
+  border-left: 1px solid var(--color-grey-100);
+}
+
+/* ── Header: reverse flex order ── */
+html[dir="rtl"] header {
+  justify-content: flex-start;
+}
+
+/* ── Navigation links: keep icon-left layout, right-align text ── */
+html[dir="rtl"] nav a,
+html[dir="rtl"] nav a:link,
+html[dir="rtl"] nav a:visited {
+  direction: ltr;
+}
+
+html[dir="rtl"] nav a span {
+  text-align: right;
+  direction: rtl;
+}
+
+/* ── Section labels in nav ── */
+html[dir="rtl"] nav li:not(:has(a)) {
+  text-align: right;
+}
+
+/* ── General text alignment ── */
+html[dir="rtl"] p,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] label,
+html[dir="rtl"] td,
+html[dir="rtl"] th {
+  text-align: right;
+}
+
+/* ── Tables ── */
+html[dir="rtl"] table {
+  direction: rtl;
+}
+
+/* ── Form inputs ── */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
+}
+
+/* ── Input placeholder ── */
+html[dir="rtl"] input::placeholder,
+html[dir="rtl"] textarea::placeholder {
+  text-align: right;
+}
+
+/* ── Cards / containers with flex rows ── */
+html[dir="rtl"] .card-row,
+html[dir="rtl"] [class*="Row"]:not(tr) {
+  flex-direction: row-reverse;
+}
+
+/* ── React Select ── */
+html[dir="rtl"] .react-select__control {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .react-select__menu {
+  text-align: right;
+}
+html[dir="rtl"] .react-select__single-value {
+  text-align: right;
+}
+
+/* ── Leaflet map controls ── */
+html[dir="rtl"] .leaflet-control-container .leaflet-top.leaflet-left {
+  left: auto;
+  right: 10px;
+}
+html[dir="rtl"] .leaflet-control-container .leaflet-top.leaflet-right {
+  right: auto;
+  left: 10px;
+}
+
+/* ── Modal / dialog content ── */
+html[dir="rtl"] [class*="Modal"],
+html[dir="rtl"] [class*="Dialog"],
+html[dir="rtl"] [class*="Overlay"] {
+  text-align: right;
+}
+
+/* ── Scrollbar stays thin in RTL ── */
+html[dir="rtl"] * {
+  scrollbar-width: thin;
+}
+
+/* ── Date picker ── */
+html[dir="rtl"] .react-datepicker {
+  direction: rtl;
+}

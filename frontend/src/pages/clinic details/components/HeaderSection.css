@@ -1,0 +1,62 @@
+.clinic-stats {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 180px;
+
+  background: var(--color-grey-0);
+  border: 1px solid var(--color-grey-100);
+  border-radius: 20px;
+
+  padding: 1.8rem;
+
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.stat-card svg {
+  font-size: 2.4rem;
+  color: var(--color-brand-600);
+}
+
+.stat-card h4 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-grey-800);
+}
+
+.stat-card p {
+  color: var(--color-grey-500);
+  font-size: 1.3rem;
+}
+
+/* ── RTL / Arabic contact info fix ─────────────────────────── */
+
+/* When the section is in RTL direction (Arabic), the info-row items
+   should align correctly — text and icon in the natural reading order */
+[dir="rtl"] .info-row {
+  justify-content: flex-start;
+}
+
+[dir="rtl"] .info-item {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+[dir="rtl"] .info-item .ic {
+  order: 1;
+}
+
+[dir="rtl"] .info-item span:last-child {
+  order: 0;
+  text-align: right;
+}
